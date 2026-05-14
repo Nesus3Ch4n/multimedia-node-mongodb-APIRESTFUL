@@ -1,0 +1,378 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-13T18:00:00.000Z",
+  "__export_source": "opencode",
+  "resources": [
+    {
+      "_id": "__WORKSPACE__",
+      "_type": "workspace",
+      "name": "API Multimedia - Fase 5",
+      "parentId": null
+    },
+    {
+      "_id": "__ENV__",
+      "_type": "environment",
+      "parentId": "__WORKSPACE__",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:5000"
+      }
+    },
+
+    {
+      "_id": "req_usuarios_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todos los usuarios",
+      "method": "GET",
+      "url": "{{ base_url }}/api/usuarios",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todos los usuarios"
+    },
+    {
+      "_id": "req_usuarios_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear usuario",
+      "method": "POST",
+      "url": "{{ base_url }}/api/usuarios",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"rol\": \"editor\",\n  \"preferencias\": {\n    \"idioma\": \"es\",\n    \"tamanoLetra\": \"medio\",\n    \"modoInterfaz\": \"claro\"\n  }\n}"
+      },
+      "parameters": [],
+      "description": "Crear un nuevo usuario"
+    },
+    {
+      "_id": "req_usuarios_get_id",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Usuario por ID",
+      "method": "GET",
+      "url": "{{ base_url }}/api/usuarios/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener usuario por ID"
+    },
+    {
+      "_id": "req_usuarios_put",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "PUT - Actualizar usuario",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/usuarios/ID_AQUI",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Juan Pérez Actualizado\",\n  \"rol\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "description": "Actualizar usuario por ID"
+    },
+    {
+      "_id": "req_usuarios_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar usuario",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/usuarios/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar usuario por ID"
+    },
+
+    {
+      "_id": "req_contenidos_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todos los contenidos",
+      "method": "GET",
+      "url": "{{ base_url }}/api/contenidos",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todos los contenidos multimedia"
+    },
+    {
+      "_id": "req_contenidos_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear contenido",
+      "method": "POST",
+      "url": "{{ base_url }}/api/contenidos",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Video Tutorial MongoDB\",\n  \"tipo\": \"video\",\n  \"formato\": \"mp4\",\n  \"tamanio\": 204800,\n  \"url\": \"https://ejemplo.com/video.mp4\",\n  \"etiqueta\": [\"tutorial\", \"mongodb\", \"base de datos\"],\n  \"usuario\": \"ID_USUARIO_AQUI\"\n}"
+      },
+      "parameters": [],
+      "description": "Crear nuevo contenido multimedia"
+    },
+    {
+      "_id": "req_contenidos_put",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "PUT - Actualizar contenido",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/contenidos/ID_AQUI",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Video Tutorial MongoDB - Actualizado\"\n}"
+      },
+      "parameters": [],
+      "description": "Actualizar contenido por ID"
+    },
+    {
+      "_id": "req_contenidos_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar contenido",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/contenidos/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar contenido por ID"
+    },
+
+    {
+      "_id": "req_colecciones_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todas las colecciones",
+      "method": "GET",
+      "url": "{{ base_url }}/api/colecciones",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todas las colecciones"
+    },
+    {
+      "_id": "req_colecciones_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear colección",
+      "method": "POST",
+      "url": "{{ base_url }}/api/colecciones",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Favoritos\",\n  \"descripcion\": \"Contenidos favoritos del usuario\",\n  \"usuario\": \"ID_USUARIO_AQUI\",\n  \"contenidos\": []\n}"
+      },
+      "parameters": [],
+      "description": "Crear nueva colección"
+    },
+    {
+      "_id": "req_colecciones_put",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "PUT - Actualizar colección",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/colecciones/ID_AQUI",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Favoritos - Actualizado\",\n  \"contenidos\": [\"ID_CONTENIDO_1\", \"ID_CONTENIDO_2\"]\n}"
+      },
+      "parameters": [],
+      "description": "Actualizar colección por ID"
+    },
+    {
+      "_id": "req_colecciones_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar colección",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/colecciones/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar colección por ID"
+    },
+
+    {
+      "_id": "req_interacciones_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todas las interacciones",
+      "method": "GET",
+      "url": "{{ base_url }}/api/interacciones",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todas las interacciones"
+    },
+    {
+      "_id": "req_interacciones_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear interacción",
+      "method": "POST",
+      "url": "{{ base_url }}/api/interacciones",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"ID_USUARIO_AQUI\",\n  \"contenido\": \"ID_CONTENIDO_AQUI\",\n  \"tipo\": \"like\"\n}"
+      },
+      "parameters": [],
+      "description": "Crear nueva interacción (like/dislike/compartir/guardar/reproducir)"
+    },
+    {
+      "_id": "req_interacciones_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar interacción",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/interacciones/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar interacción por ID"
+    },
+
+    {
+      "_id": "req_comentarios_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todos los comentarios",
+      "method": "GET",
+      "url": "{{ base_url }}/api/comentarios",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todos los comentarios"
+    },
+    {
+      "_id": "req_comentarios_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear comentario",
+      "method": "POST",
+      "url": "{{ base_url }}/api/comentarios",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Excelente contenido, muy útil\",\n  \"usuario\": \"ID_USUARIO_AQUI\",\n  \"contenido\": \"ID_CONTENIDO_AQUI\"\n}"
+      },
+      "parameters": [],
+      "description": "Crear nuevo comentario"
+    },
+    {
+      "_id": "req_comentarios_put",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "PUT - Actualizar comentario",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/comentarios/ID_AQUI",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Comentario actualizado\"\n}"
+      },
+      "parameters": [],
+      "description": "Actualizar comentario por ID"
+    },
+    {
+      "_id": "req_comentarios_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar comentario",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/comentarios/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar comentario por ID"
+    },
+
+    {
+      "_id": "req_config_get",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - Todas las configuraciones",
+      "method": "GET",
+      "url": "{{ base_url }}/api/configuraciones",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Obtener todas las configuraciones del sistema"
+    },
+    {
+      "_id": "req_config_post",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Crear configuración",
+      "method": "POST",
+      "url": "{{ base_url }}/api/configuraciones",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clave\": \"limite_carga_mb\",\n  \"valor\": 100,\n  \"descripcion\": \"Límite máximo de carga en MB\"\n}"
+      },
+      "parameters": [],
+      "description": "Crear nueva configuración del sistema"
+    },
+    {
+      "_id": "req_config_put",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "PUT - Actualizar configuración",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/configuraciones/ID_AQUI",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valor\": 200\n}"
+      },
+      "parameters": [],
+      "description": "Actualizar configuración por ID"
+    },
+    {
+      "_id": "req_config_delete",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "DELETE - Eliminar configuración",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/configuraciones/ID_AQUI",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Eliminar configuración por ID"
+    },
+
+    {
+      "_id": "req_404_test",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "GET - 404 (ruta inválida)",
+      "method": "GET",
+      "url": "{{ base_url }}/api/usuarios/000000000000000000000000",
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "description": "Probar respuesta 404 con un ID que no existe"
+    },
+    {
+      "_id": "req_validation_test",
+      "_type": "request",
+      "parentId": "__WORKSPACE__",
+      "name": "POST - Error validación (campos faltantes)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/usuarios",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"\"\n}"
+      },
+      "parameters": [],
+      "description": "Probar validación con datos incompletos (debería devolver error 500)"
+    }
+  ]
+}

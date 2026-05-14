@@ -1,0 +1,117 @@
+{
+    "title": "Fase 5 – Validación y Seguridad del API Multimedia",
+    "slides": [
+        {
+            "title": "Portada",
+            "content": [
+                "Universidad Nacional Abierta y a Distancia – UNAD",
+                "Curso: Base de Datos Multimedia – 213024",
+                "Fase 5 – Evaluación, validación y seguridad del API",
+                "Grupo 6 – 2026"
+            ]
+        },
+        {
+            "title": "Proyecto Multimedia",
+            "content": [
+                "Plataforma digital para gestión de contenido multimedia",
+                "Usuarios pueden:",
+                "• Registrarse y gestionar perfil",
+                "• Subir contenido (video, audio, imagen, texto)",
+                "• Organizar en colecciones temáticas",
+                "• Interactuar (likes, comentarios, compartir)",
+                "",
+                "Tecnología: Node.js + Express + MongoDB Atlas"
+            ]
+        },
+        {
+            "title": "Arquitectura del API RESTful",
+            "content": [
+                "Endpoints principales:",
+                "",
+                "• /api/usuarios – CRUD de usuarios",
+                "• /api/contenidos – CRUD multimedia",
+                "• /api/colecciones – CRUD colecciones",
+                "• /api/interacciones – CRUD interacciones",
+                "• /api/comentarios – CRUD comentarios",
+                "• /api/configuraciones – Config del sistema",
+                "",
+                "Formato: JSON | Puerto: 5000 | Base: MongoDB Atlas"
+            ]
+        },
+        {
+            "title": "Validaciones Implementadas",
+            "content": [
+                "Validaciones con Mongoose:",
+                "• Campos requeridos (required)",
+                "• Tipos de datos (String, Number, ObjectId, Mixed)",
+                "• Longitudes (minlength, maxlength)",
+                "• Valores permitidos (enum)",
+                "• Formato (email, URL con regex)",
+                "• Unicidad (unique)",
+                "",
+                "Ejecutadas en POST y PUT con runValidators"
+            ]
+        },
+        {
+            "title": "Seguridad",
+            "content": [
+                "1. Variables de entorno (.env)",
+                "   – Credenciales fuera del código",
+                "2. Middleware CORS",
+                "   – Control de acceso entre orígenes",
+                "3. Manejo centralizado de errores",
+                "   – Middleware global con códigos HTTP",
+                "4. try/catch en controladores",
+                "   – Captura asíncrona de excepciones"
+            ]
+        },
+        {
+            "title": "Pruebas CRUD – Resultados",
+            "content": [
+                "Operación | Endpoint | Código HTTP",
+                "-------------------------------------",
+                "POST     | /api/usuarios      | 201 Created",
+                "GET      | /api/usuarios      | 200 OK",
+                "GET/:id  | /api/usuarios/:id  | 200 OK",
+                "PUT/:id  | /api/usuarios/:id  | 200 OK",
+                "DELETE   | /api/usuarios/:id  | 200 OK",
+                "GET (404)| /api/usuarios/:id  | 404 Not Found",
+                "POST inv | /api/usuarios      | 500 Error",
+                "",
+                "Herramienta: Postman / Insomnia"
+            ]
+        },
+        {
+            "title": "Aporte del API al Proyecto",
+            "content": [
+                "• Separación frontend / backend",
+                "• Escalabilidad horizontal (MongoDB Atlas)",
+                "• Flexibilidad de esquema NoSQL",
+                "• Estandarización REST + JSON",
+                "• Alta disponibilidad y réplicas",
+                "• Backups automáticos en la nube",
+                "• Monitoreo de rendimiento integrado"
+            ]
+        },
+        {
+            "title": "Conclusiones",
+            "content": [
+                "• El API RESTful validó todas las operaciones CRUD correctamente",
+                "• Las validaciones de Mongoose garantizan integridad de datos",
+                "• Las medidas de seguridad protegen credenciales y controlan accesos",
+                "• MongoDB Atlas ofrece una solución escalable y de bajo costo",
+                "• La combinación Node.js + Express + MongoDB es ideal para proyectos multimedia"
+            ]
+        },
+        {
+            "title": "Referencias",
+            "content": [
+                "• Oluyege, P. (2019). MongoDB, Express, Angular, and Node.js Fundamentals. Packt Publishing.",
+                "• Mead, A. (2018). Learning Node.js Development. Packt Publishing.",
+                "• Sarasa, A. (2016). Introducción a las bases de datos NoSQL usando MongoDB. Editorial UOC.",
+                "• Gorrón, N. F. (2021). Consultas y operaciones en bases de datos para proyectos multimedia. UNAD.",
+                "• MongoDB, Inc. (2024). MongoDB Documentation. https://www.mongodb.com/docs/"
+            ]
+        }
+    ]
+}

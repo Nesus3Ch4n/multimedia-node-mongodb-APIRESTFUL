@@ -1,0 +1,466 @@
+{
+	"info": {
+		"name": "API Multimedia - Fase 5",
+		"description": "Colección para validar el API RESTful del proyecto multimedia. Pruebas CRUD sobre MongoDB.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000"
+		},
+		{
+			"key": "usuario_id",
+			"value": ""
+		},
+		{
+			"key": "contenido_id",
+			"value": ""
+		},
+		{
+			"key": "coleccion_id",
+			"value": ""
+		},
+		{
+			"key": "comentario_id",
+			"value": ""
+		},
+		{
+			"key": "interaccion_id",
+			"value": ""
+		},
+		{
+			"key": "config_id",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Crear usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('usuario_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"rol\": \"editor\",\n  \"preferencias\": {\n    \"idioma\": \"es\",\n    \"tamanoLetra\": \"medio\",\n    \"modoInterfaz\": \"claro\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/usuarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios"]
+						}
+					}
+				},
+				{
+					"name": "Listar usuarios",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/usuarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios"]
+						}
+					}
+				},
+				{
+					"name": "Obtener usuario por ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "{{usuario_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar usuario",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Juan Pérez Actualizado\",\n  \"rol\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "{{usuario_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar usuario",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "{{usuario_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Contenidos",
+			"item": [
+				{
+					"name": "Crear contenido",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('contenido_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Video Tutorial MongoDB\",\n  \"tipo\": \"video\",\n  \"formato\": \"mp4\",\n  \"tamanio\": 204800,\n  \"url\": \"https://ejemplo.com/video.mp4\",\n  \"etiqueta\": [\"tutorial\", \"mongodb\"],\n  \"usuario\": \"{{usuario_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/contenidos",
+							"host": ["{{base_url}}"],
+							"path": ["api", "contenidos"]
+						}
+					}
+				},
+				{
+					"name": "Listar contenidos",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/contenidos",
+							"host": ["{{base_url}}"],
+							"path": ["api", "contenidos"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar contenido",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Video Tutorial MongoDB - Editado\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/contenidos/{{contenido_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "contenidos", "{{contenido_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar contenido",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/contenidos/{{contenido_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "contenidos", "{{contenido_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Colecciones",
+			"item": [
+				{
+					"name": "Crear colección",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('coleccion_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Mis Favoritos\",\n  \"descripcion\": \"Contenidos favoritos\",\n  \"usuario\": \"{{usuario_id}}\",\n  \"contenidos\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/colecciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "colecciones"]
+						}
+					}
+				},
+				{
+					"name": "Listar colecciones",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/colecciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "colecciones"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar colección",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/colecciones/{{coleccion_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "colecciones", "{{coleccion_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Interacciones",
+			"item": [
+				{
+					"name": "Crear interacción (like)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('interaccion_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"usuario\": \"{{usuario_id}}\",\n  \"contenido\": \"{{contenido_id}}\",\n  \"tipo\": \"like\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/interacciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "interacciones"]
+						}
+					}
+				},
+				{
+					"name": "Listar interacciones",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/interacciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "interacciones"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar interacción",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/interacciones/{{interaccion_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "interacciones", "{{interaccion_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Comentarios",
+			"item": [
+				{
+					"name": "Crear comentario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('comentario_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"texto\": \"Excelente contenido multimedia\",\n  \"usuario\": \"{{usuario_id}}\",\n  \"contenido\": \"{{contenido_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/comentarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "comentarios"]
+						}
+					}
+				},
+				{
+					"name": "Listar comentarios",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/comentarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "comentarios"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar comentario",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"texto\": \"Comentario actualizado\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/comentarios/{{comentario_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "comentarios", "{{comentario_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar comentario",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/comentarios/{{comentario_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "comentarios", "{{comentario_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Configuraciones",
+			"item": [
+				{
+					"name": "Crear configuración",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('config_id', pm.response.json().data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clave\": \"limite_carga_mb\",\n  \"valor\": 100,\n  \"descripcion\": \"Límite máximo de carga en MB\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/configuraciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "configuraciones"]
+						}
+					}
+				},
+				{
+					"name": "Listar configuraciones",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/configuraciones",
+							"host": ["{{base_url}}"],
+							"path": ["api", "configuraciones"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar configuración",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/configuraciones/{{config_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "configuraciones", "{{config_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Pruebas de errores",
+			"item": [
+				{
+					"name": "GET 404 - ID inexistente",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/000000000000000000000000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "000000000000000000000000"]
+						}
+					}
+				},
+				{
+					"name": "POST 500 - Validación fallida",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/usuarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
